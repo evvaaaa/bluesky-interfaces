@@ -8,5 +8,6 @@ Technical reference material including APIs and release notes.
 
 API <_api/bluesky_interfaces>
 genindex
+reference/release-history
 Release Notes <https://github.com/bluesky/bluesky-interfaces/releases>
 ```
