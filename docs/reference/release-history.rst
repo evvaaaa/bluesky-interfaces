@@ -31,7 +31,7 @@ Added
 -----
 
 * Add support for Python 3.13.
-* Add `object_classes` field to descriptor document.
+* Add ``object_classes`` field to descriptor document.
 
 v1.23.1 (2025-08-28)
 ====================
@@ -40,9 +40,9 @@ Changed
 -------
 
 * Update link in docs.
-* Removed duplicate `uid` key erroneously included.
-* Restored missing `__init__.py` from tests module.
-* Added `Document` union type.
+* Removed duplicate ``uid`` key erroneously included.
+* Restored missing ``__init__.py`` from tests module.
+* Added ``Document`` union type.
 
 v1.23.0 (2025-06-11)
 ====================
@@ -54,7 +54,7 @@ Changed
 * Add py.typed file to package
 * Fix EPICS enum signals support
 * Pin pydantic to <2.11, newer versions not supported on Python 3.8
-* Allow `None` in descriptor shape.
+* Allow ``None`` in descriptor shape.
 
 v1.22.3 (2025-01-07)
 ====================
@@ -70,7 +70,7 @@ Changed
 -------
 * Fixed linkcheck by updating copier.
 * Update README.md.
-* Added tango `RDS` alarm parameters and EPICS v4 `hysteresis`.
+* Added tango ``RDS`` alarm parameters and EPICS v4 ``hysteresis``.
 
 v1.22.1 (2024-10-25)
 ====================
@@ -78,20 +78,20 @@ v1.22.1 (2024-10-25)
 Changed
 -------
 * Adopted the Diamond Light Source copier template.
-* Added `types-requests` as a dependency to fix linting.
-* Made `units` and `precision` optional again after issues in ophyd and ophyd-async.
+* Added ``types-requests`` as a dependency to fix linting.
+* Made ``units`` and ``precision`` optional again after issues in ophyd and ophyd-async.
 
 v1.22.0 (2024-10-02)
 ====================
 
 Changed
 -------
-* Added a `NX_class` field as a `PerObjectHint` to the `EventDescriptor` document.
-* Removed `Optional` on `DataKey` fields `precision`, ``choices``, and `units`. These fields can still be left out of the `DataKey`, but if provided they cannot be `None`.
-* Added a `Limits` type for storing EPICS limit data and a `NotRequired[Limits]` `limits` field to `DataKey`.
-* Added a `NotRequired` `dtype_numpy` field to `DataKey` for specifying the numpy dtype of data.
-* Bumped from `jsonschema 3.*` to `jsonschema 4.*`.
-* Added all documents to `event_model` namespace.
+* Added a ``NX_class`` field as a ``PerObjectHint`` to the ``EventDescriptor`` document.
+* Removed ``Optional`` on ``DataKey`` fields ``precision``, ``choices``, and ``units``. These fields can still be left out of the ``DataKey``, but if provided they cannot be ``None``.
+* Added a ``Limits`` type for storing EPICS limit data and a ``NotRequired[Limits]`` ``limits`` field to ``DataKey``.
+* Added a ``NotRequired`` ``dtype_numpy`` field to ``DataKey`` for specifying the numpy dtype of data.
+* Bumped from ``jsonschema 3.*`` to ``jsonschema 4.*``.
+* Added all documents to ``event_model`` namespace.
 
 v1.21.0 (2024-05-21)
 ====================
@@ -99,9 +99,9 @@ v1.21.0 (2024-05-21)
 Changed
 -------
 
-* Update schemas for `StreamResource` and `StreamDatum`: introduced `uri`, `parameters`, and
-  `mimetype` fields; removed `path_semantics` and `resource_kwargs`.
-* Bump `peaceiris/actions-gh-pages` from 3.9.3 to 4.0.0.
+* Update schemas for ``StreamResource`` and ``StreamDatum``: introduced ``uri``, ``parameters``, and
+  ``mimetype`` fields; removed ``path_semantics`` and ``resource_kwargs``.
+* Bump ``peaceiris/actions-gh-pages`` from 3.9.3 to 4.0.0.
 
 Fixed
 -----
@@ -114,12 +114,12 @@ v1.20.0 (2024-03-28)
 Changed
 -------
 
-- Bumped from `pydantic 1.*` to `pydantic 2.*`
+- Bumped from ``pydantic 1.*`` to ``pydantic 2.*``
 
 Fixed
 -----
 
-- Bug in `rechunk_event_pages` affecting Events with an empty `filled` key
+- Bug in ``rechunk_event_pages`` affecting Events with an empty ``filled`` key
 
 v1.19.9 (2023-11-22)
 ====================
@@ -127,7 +127,7 @@ v1.19.9 (2023-11-22)
 Changed
 -------
 
-* Dropped support for `jsonschema 2.*`.
+* Dropped support for ``jsonschema 2.*``.
 
 v1.19.2 (2023-02-24)
 ====================

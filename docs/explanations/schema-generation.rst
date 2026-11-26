@@ -4,12 +4,12 @@
 Schema Generation
 *****************
 
-To allow for python typing of documents, we define them as `TypedDict` in `event_model.documents`.
+To allow for python typing of documents, we define them as ``TypedDict`` in ``event_model.documents``.
 
 .. literalinclude:: ../../src/event_model/documents/datum.py
   :language: python
 
-We then use pydantic to convert these python types into the jsonschema in `event_model.schemas`.
+We then use pydantic to convert these python types into the jsonschema in ``event_model.schemas``.
 
 After changing any of the documents it's necessary to regenerate the schemas. This can be done by running:
 
