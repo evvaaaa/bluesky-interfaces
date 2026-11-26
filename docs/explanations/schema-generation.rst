@@ -6,7 +6,7 @@ Schema Generation
 
 To allow for python typing of documents, we define them as ``TypedDict`` in ``event_model.documents``.
 
-.. literalinclude:: ../../src/event_model/documents/datum.py
+.. literalinclude:: ../../src/bluesky_interfaces/documents/typed_dicts/datum.py
   :language: python
 
 We then use pydantic to convert these python types into the jsonschema in ``event_model.schemas``.
