@@ -70,7 +70,7 @@ NamedRunStop = DocWrapper[Literal[DocumentNames.stop], RunStop]  # noqa: F405
 NamedStreamDatum = DocWrapper[Literal[DocumentNames.stream_datum], StreamDatum]  # noqa: F405
 NamedStreamResource = DocWrapper[Literal[DocumentNames.stream_resource], StreamResource]  # noqa: F405
 
-NamedTyped_Dict = (
+NamedDocument = (
     NamedDatum  # noqa: F405
     | NamedDatumPage  # noqa: F405
     | NamedEvent  # noqa: F405

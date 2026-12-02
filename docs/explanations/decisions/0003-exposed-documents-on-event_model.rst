@@ -11,7 +11,7 @@ Accepted
 Context
 -------
 
-We should make all documents importable from the top level event-model namespace. We should be able to `from event_model import Limits` rather than `from event_model.documents import Limits` or `from event_model.documents.event_descriptor import Limits`.
+We should make all documents importable from the top level event-model namespace. We should be able to ``from event_model import Limits`` rather than ``from event_model.documents import Limits`` or ``from event_model.documents.event_descriptor import Limits``.
 
 
 Decision

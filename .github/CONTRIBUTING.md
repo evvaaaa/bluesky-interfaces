@@ -29,7 +29,7 @@ raise it as a discussion instead.
 * Make sure you have added the necessary tests for your changes.
 * Run _all_ the tests to assure nothing else was accidentally broken.
 
-### Writing the commit message
+## Writing the commit message
 
 Commit messages should be clear and follow a few basic rules. Example:
 
