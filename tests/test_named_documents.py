@@ -10,7 +10,7 @@ from bluesky_interfaces.documents.typed_dicts import (
     Event,
     EventDescriptor,
     EventPage,
-    NamedTyped_Dict,
+    NamedDocument,
     Resource,
     RunStart,
     RunStop,
@@ -34,7 +34,7 @@ EXPECTED_PAIRS = {
 
 def named_document_pairs():
     pairs = {}
-    for named_document in get_args(NamedTyped_Dict):
+    for named_document in get_args(NamedDocument):
         name_literal, document_class = get_args(named_document)
         (name,) = get_args(name_literal)
         pairs[name] = document_class
@@ -45,7 +45,7 @@ def test_named_document_pairs_each_name_with_its_document():
     assert named_document_pairs() == EXPECTED_PAIRS
     for document_class in ALL_TYPED_DICTS:
         alias = getattr(typed_dicts, f"Named{document_class.__name__}")
-        assert alias in get_args(NamedTyped_Dict)
+        assert alias in get_args(NamedDocument)
 
 
 def test_composed_documents_match_the_name_they_are_emitted_under(tmp_path):

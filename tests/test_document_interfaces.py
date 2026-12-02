@@ -1,9 +1,21 @@
+import builtins
+import importlib
 import itertools
-import subprocess
 import sys
-import textwrap
 
 import pytest
+
+
+@pytest.fixture
+def uncached_document_modules(monkeypatch):
+    prefixes = (
+        "bluesky_interfaces.documents.jsonschema",
+        "bluesky_interfaces.documents.jsonschemas",
+        "bluesky_interfaces.documents.basemodels",
+    )
+    for name in tuple(sys.modules):
+        if any(name == prefix or name.startswith(f"{prefix}.") for prefix in prefixes):
+            monkeypatch.delitem(sys.modules, name)
 
 
 @pytest.mark.parametrize(
@@ -14,31 +26,16 @@ import pytest
         ("basemodels", "pydantic", "basemodels"),
     ],
 )
-def test_missing_optional_dependency(module, dependency, extra):
-    script = textwrap.dedent(
-        f"""
-        import importlib
-        import importlib.abc
-        import sys
+@pytest.mark.usefixtures("uncached_document_modules")
+def test_missing_optional_dependency(monkeypatch, module, dependency, extra):
+    monkeypatch.setitem(sys.modules, dependency, None)
 
-        class BlockDependency(importlib.abc.MetaPathFinder):
-            def find_spec(self, fullname, path=None, target=None):
-                if fullname == {dependency!r}:
-                    raise ModuleNotFoundError("blocked", name=fullname)
+    importlib.import_module("bluesky_interfaces.documents.typed_dicts")
+    with pytest.raises(ModuleNotFoundError) as exc_info:
+        importlib.import_module(f"bluesky_interfaces.documents.{module}")
 
-        sys.meta_path.insert(0, BlockDependency())
-        import bluesky_interfaces.documents.typed_dicts
-
-        try:
-            importlib.import_module("bluesky_interfaces.documents.{module}")
-        except ModuleNotFoundError as exc:
-            assert exc.name == {dependency!r}
-            assert "pip install bluesky-interfaces[{extra}]" in str(exc)
-        else:
-            raise AssertionError("Expected a missing dependency error")
-        """
-    )
-    subprocess.run([sys.executable, "-c", script], check=True)
+    assert exc_info.value.name == dependency
+    assert f"pip install bluesky-interfaces[{extra}]" in str(exc_info.value)
 
 
 @pytest.mark.parametrize(
@@ -49,29 +46,21 @@ def test_missing_optional_dependency(module, dependency, extra):
         ("basemodels", "pydantic"),
     ],
 )
-def test_missing_transitive_dependency_is_not_masked(module, dependency):
-    script = textwrap.dedent(
-        f"""
-        import importlib
-        import importlib.abc
-        import sys
+@pytest.mark.usefixtures("uncached_document_modules")
+def test_missing_transitive_dependency_is_not_masked(monkeypatch, module, dependency):
+    original_import = builtins.__import__
 
-        class BrokenDependency(importlib.abc.MetaPathFinder):
-            def find_spec(self, fullname, path=None, target=None):
-                if fullname == {dependency!r}:
-                    raise ModuleNotFoundError("broken dependency", name="transitive")
+    def broken_import(name, *args, **kwargs):
+        if name == dependency:
+            raise ModuleNotFoundError("broken dependency", name="transitive")
+        return original_import(name, *args, **kwargs)
 
-        sys.meta_path.insert(0, BrokenDependency())
-        try:
-            importlib.import_module("bluesky_interfaces.documents.{module}")
-        except ModuleNotFoundError as exc:
-            assert exc.name == "transitive"
-            assert str(exc) == "broken dependency"
-        else:
-            raise AssertionError("Expected the original error")
-        """
-    )
-    subprocess.run([sys.executable, "-c", script], check=True)
+    monkeypatch.setattr(builtins, "__import__", broken_import)
+    with pytest.raises(ModuleNotFoundError) as exc_info:
+        importlib.import_module(f"bluesky_interfaces.documents.{module}")
+
+    assert exc_info.value.name == "transitive"
+    assert str(exc_info.value) == "broken dependency"
 
 
 def test_compose_documents_and_validate_schemas():

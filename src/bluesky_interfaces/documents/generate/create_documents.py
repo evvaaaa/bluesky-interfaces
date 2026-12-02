@@ -249,7 +249,7 @@ class DocWrapper(Generic[NameT, DocT], NamedTuple):
 
 {named_aliases}
 
-Named{singular} = (
+NamedDocument = (
 {named_documents}
 )
 
